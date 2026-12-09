@@ -48,7 +48,7 @@ self.addEventListener("notificationclick", event => {
   );
 });
 
-const VERSION = 'dart11en-app-v65-gesamtdesign';
+const VERSION = 'dart11en-app-v66-profilbild';
 
 const CORE_FILES = [
   "./",
@@ -60,7 +60,8 @@ const CORE_FILES = [
   "./manifest.json",
   "./pwa.js",
   "./auth-utils.js",
-  "./account-ui.js",
+  "./account-ui.js?v=66",
+  "./profile-image.js",
   "./turniere.html",
   "./turnier-config.js",
   "./script.js",

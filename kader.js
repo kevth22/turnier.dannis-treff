@@ -18,10 +18,11 @@ import {
   verifyPassword
 } from "./auth-utils.js";
 
+import { DEFAULT_IMAGE, profileImage } from "./profile-image.js";
+
 const $ = id => document.getElementById(id);
 const MEMBER_ROLES = ["mitglied", "captain", "admin", "kassenwart"];
 const BESTLEISTUNGEN_EDIT_ROLES = ["admin", "captain"];
-const DEFAULT_IMAGE = "dart11enlogo.png";
 let members = [];
 let selectedMember = null;
 let login = getLogin();
@@ -37,19 +38,6 @@ function roleLabel(role) {
 }
 function displayName(member) { return [member.vorname, member.nachname].filter(Boolean).join(" ").trim(); }
 function nickname(member) { return String(member.nickname || member.benutzername || "Mitglied").trim(); }
-function profileImage(member) { return member.profilBild || member.profilbild || member.foto || legacyImage(member) || DEFAULT_IMAGE; }
-function legacyImage(member) {
-  const key = nickname(member).toLowerCase();
-  const known = {
-    "red dart": "images/red dart.jpeg", lena: "images/lena.jpeg", axel: "images/axel.jpeg",
-    bandit: "images/bandit.jpeg", pinki: "images/pinki.jpeg", buddha: "images/buddha.jpeg",
-    "de mötz": "images/de mötz.jpeg", kraudi: "images/kraudi.jpeg", matthes: "images/matthes.jpeg",
-    czek: "images/czek.jpeg", "päule": "images/päule.jpeg", siggi: "images/siggi.jpeg",
-    sasi: "images/sasi.jpeg", shadow: "images/shadow.jpeg", rolifant: "images/rolifant.jpeg",
-    eisprinzessin: "images/eisprinzessin.jpeg", danni: "images/danni.jpeg"
-  };
-  return known[key] || "";
-}
 
 function normalizeList(value) {
   if (!Array.isArray(value)) return [];
