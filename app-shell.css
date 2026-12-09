@@ -1,0 +1,205 @@
+.app-shell {
+  --app-surface: #10121a;
+  --app-border: #2a2e3b;
+  --app-accent: #ff8296;
+  --app-nav-height: 66px;
+
+  font-family: system-ui, sans-serif;
+  background: #090b11;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(var(--app-nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+}
+
+.app-shell .app-header {
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+
+.app-shell .app-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-content: initial;
+  height: calc(var(--app-nav-height) + env(safe-area-inset-bottom, 0px));
+  padding: 5px max(8px, env(safe-area-inset-right, 0px))
+    calc(5px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  background: #10121a;
+  border-top: 1px solid var(--app-border);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell .app-tab-bar {
+    background: rgb(16 18 26 / 92%);
+    backdrop-filter: blur(18px);
+  }
+}
+
+.app-tab-bar a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 48px;
+  border-radius: 12px;
+  color: #b4bbcc;
+  font-size: 11px;
+  text-transform: none;
+  touch-action: manipulation;
+}
+
+.app-tab-bar a::first-line {
+  font-size: inherit;
+}
+
+.app-tab-bar a[aria-current="page"] {
+  background: #351c29;
+  color: var(--app-accent);
+}
+
+.app-tab-bar a:focus-visible,
+.index-dashboard a:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+.app-shell .app-tab-bar a:active {
+  background: #252936;
+}
+
+.app-tab-bar svg,
+.index-dashboard svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.index-page.app-shell {
+  background: radial-gradient(ellipse at top, #172641 0, transparent 440px), #090b11;
+}
+
+.index-page .index-header {
+  max-width: 760px;
+  justify-content: flex-start;
+}
+
+.index-page .index-header h1 {
+  letter-spacing: -.045em;
+}
+
+.index-page .index-header p {
+  color: #b4bbcc;
+}
+
+.index-page .index-event-card {
+  padding: 20px !important;
+  border: 1px solid #613044 !important;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #391524, #201827 76%) !important;
+}
+
+.index-event-icon {
+  color: var(--app-accent);
+}
+
+.index-page .index-event-button {
+  min-height: 44px;
+  background: #bf0027;
+  color: white;
+}
+
+.index-page .index-quick-card {
+  min-height: 108px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 13px !important;
+  text-align: left;
+}
+
+.index-page .index-quick-card,
+.index-page .index-notification-row,
+.index-page .index-account-card {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.index-page .index-card-icon,
+.index-page .index-notification-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  color: #bed4ff;
+  background: #1d2b45;
+}
+
+.index-page .index-card-icon svg,
+.index-page .index-notification-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.index-page .index-secondary-grid .index-card-icon {
+  color: var(--app-accent);
+  background: #351c29;
+}
+
+.index-page .index-quick-card p,
+.index-page .index-notification-row small {
+  color: #b4bbcc;
+  font-size: 12px;
+}
+
+.index-page .pwa-install-button {
+  bottom: calc(var(--app-nav-height) + env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+@media (min-width: 761px) {
+  .app-shell .app-tab-bar {
+    grid-template-columns: repeat(5, minmax(0, 136px));
+    justify-content: center;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .app-shell {
+    padding-top: var(--app-nav-height);
+    padding-bottom: 32px;
+  }
+
+  .app-shell .app-tab-bar {
+    top: 0;
+    bottom: auto;
+    height: var(--app-nav-height);
+    grid-template-columns: repeat(5, minmax(0, 136px));
+    gap: 8px;
+    padding: 8px 16px;
+    border-top: 0;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .app-tab-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .app-tab-bar a:hover {
+    background: #252936;
+    color: #fff;
+  }
+
+  .app-tab-bar a[aria-current="page"]:hover {
+    background: #351c29;
+    color: var(--app-accent);
+  }
+
+  .index-page .pwa-install-button {
+    bottom: 20px;
+  }
+}

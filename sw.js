@@ -48,12 +48,14 @@ self.addEventListener("notificationclick", event => {
   );
 });
 
-const VERSION = 'dart11en-app-v59-tv-7segment-archiv';
+const VERSION = 'dart11en-app-v64-app-shell';
 
 const CORE_FILES = [
   "./",
   "./index.html",
   "./style.css",
+  "./app-shell.css",
+  "./app-icons.svg",
   "./konto.css",
   "./manifest.json",
   "./pwa.js",
