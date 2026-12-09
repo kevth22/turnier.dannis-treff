@@ -1,4 +1,6 @@
-import { getLogin, logout } from "./auth-utils.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { DEFAULT_IMAGE, profileImage } from "./profile-image.js";
+import { db, getLogin, logout } from "./auth-utils.js";
 
 function renderAccountControls() {
   const user = getLogin();
@@ -48,7 +50,7 @@ function renderAccountControls() {
   host.innerHTML = `
     <div class="index-account-card">
       <a class="index-account-main" href="kader.html">
-        <span class="index-account-avatar">👤</span>
+        <img class="index-account-avatar" alt="" width="42" height="42">
         <span class="index-account-copy">
           <strong>${escapeHtml(user.nickname || user.benutzername)}</strong>
           <small>${escapeHtml(roleLabels[role] || role)}</small>
@@ -61,9 +63,29 @@ function renderAccountControls() {
     </div>
   `;
 
+  loadAccountAvatar(host.querySelector(".index-account-avatar"), user);
+
   document.getElementById("logoutButton")?.addEventListener("click", () => {
     logout(true);
   });
+}
+
+async function loadAccountAvatar(avatar, user) {
+  const localImage = profileImage(user);
+  avatar.addEventListener("error", () => {
+    if (avatar.getAttribute("src") !== DEFAULT_IMAGE) avatar.src = DEFAULT_IMAGE;
+  });
+  avatar.src = localImage;
+
+  const username = String(user.benutzername || "").trim().toLowerCase();
+  if (!username) return;
+
+  try {
+    const member = await getDoc(doc(db, "mitglieder", username));
+    if (member.exists()) avatar.src = profileImage({ ...user, ...member.data() });
+  } catch (error) {
+    console.warn("Profilbild konnte nicht geladen werden.", error);
+  }
 }
 
 function escapeHtml(value) {

@@ -441,3 +441,8 @@
   border: 1px solid var(--app-border);
   border-radius: 12px;
 }
+
+.index-account-main .index-account-avatar {
+  flex: 0 0 42px;
+  object-fit: cover;
+}
