@@ -2,17 +2,18 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Benachrichtigungen | Dart11en</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="konto.css">
   <link rel="stylesheet" href="benachrichtigungen.css?v=6">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#e00022">
+  <meta name="theme-color" content="#10121a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app-shell.css">
 </head>
-<body>
+<body class="app-shell">
 <header class="app-header">
   <img src="dart11enlogo.png" class="logo" alt="Dart11en Logo">
   <h1>Benachrichtigungen</h1>
@@ -63,11 +64,11 @@
   </section>
 </main>
 
-<nav class="bottom-nav">
-  <a href="index.html">🏠<br>Home</a>
-  <a href="spieltag-center.html">🚌<br>Spieltag</a>
-  <a href="kalender.html">📅<br>Kalender</a>
-  <a href="kader.html">👥<br>Kader</a>
+<nav class="bottom-nav app-tab-bar" aria-label="Hauptnavigation">
+  <a href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#home"/></svg><span>Home</span></a>
+  <a href="spieltag-center.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#match"/></svg><span>Spieltag</span></a>
+  <a href="kalender.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#calendar"/></svg><span>Kalender</span></a>
+  <a href="kader.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#team"/></svg><span>Kader</span></a>
 </nav>
 
 <script type="module" src="benachrichtigungen.js?v=8"></script>

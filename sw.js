@@ -48,7 +48,7 @@ self.addEventListener("notificationclick", event => {
   );
 });
 
-const VERSION = 'dart11en-app-v64-app-shell';
+const VERSION = 'dart11en-app-v65-gesamtdesign';
 
 const CORE_FILES = [
   "./",

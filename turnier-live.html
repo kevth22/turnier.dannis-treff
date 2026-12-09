@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <title>Dart11en | Turnier-Center</title>
 
@@ -13,16 +13,17 @@
   <link rel="stylesheet" href="turnier-admin-menu.css?v=110">
   <link rel="manifest" href="manifest.json">
 
-  <meta name="theme-color" content="#e00022">
+  <meta name="theme-color" content="#10121a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Dart11en">
 
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="turnier-theme.css?v=507">
+  <link rel="stylesheet" href="app-shell.css">
 </head>
 
-<body>
+<body class="app-shell app-tournament">
 
 <header class="app-header turnier-app-header">
   <button id="adminMenuButton" class="admin-menu-button" type="button" aria-label="Turniermenü öffnen" aria-controls="adminDrawer" aria-expanded="false">☰</button>
@@ -593,12 +594,12 @@
     </div>
 </div>
 
-<nav class="bottom-nav">
-  <a href="index.html">🏠<br>Home</a>
-  <a href="turniere.html">🎯<br>Turniere</a>
-  <a href="liga.html">🏆<br>Liga</a>
-  <a href="kalender.html">📅<br>Kalender</a>
-  <a href="kader.html">👥<br>Kader</a>
+<nav class="bottom-nav app-tab-bar" aria-label="Hauptnavigation">
+  <a href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#home"/></svg><span>Home</span></a>
+  <a href="turniere.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#target"/></svg><span>Turniere</span></a>
+  <a href="liga.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#trophy"/></svg><span>Liga</span></a>
+  <a href="kalender.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#calendar"/></svg><span>Kalender</span></a>
+  <a href="kader.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#team"/></svg><span>Kader</span></a>
 </nav>
 
 <script type="module" src="turnier-v3-manager.js?v=507"></script>
