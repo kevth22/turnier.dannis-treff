@@ -16,22 +16,23 @@
     }
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="konto.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#e00022">
+  <meta name="theme-color" content="#10121a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Dart11en">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app-shell.css">
 </head>
-<body class="index-page">
+<body class="index-page app-shell">
 <header class="app-header index-header">
   <img src="dart11enlogo.png" class="logo" alt="Dart11en Logo">
   <div class="index-brand-copy">
     <h1>Dart11en</h1>
-    <p>Vereins-App für Turniere, Liga & mehr</p>
+    <p>Dannis Treff</p>
   </div>
 </header>
 
@@ -40,12 +41,12 @@
 <main class="app-container index-dashboard">
   <section class="info-card index-event-card">
     <div class="index-event-topline">
-      <span class="index-section-kicker">Als Nächstes</span>
-      <span class="index-event-icon">🔥</span>
+      <span class="index-section-kicker">Vereinsturnier</span>
+      <span class="index-event-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#target"/></svg></span>
     </div>
-    <h2 id="indexTurnierTitel">DANNIS TREFF Turnier 2026</h2>
-    <div class="index-event-meta" id="indexTurnierDatum">📅 01.08.2026</div>
-    <a href="turniere.html" class="main-button index-event-button" id="indexTurnierButton">Jetzt anmelden</a>
+    <h2 id="indexTurnierTitel">Turnier im Dannis Treff</h2>
+    <div class="index-event-meta" id="indexTurnierDatum" hidden></div>
+    <a href="turniere.html" class="main-button index-event-button" id="indexTurnierButton">Anmeldung ansehen</a>
   </section>
 
   <section class="index-section" aria-labelledby="hauptbereicheTitel">
@@ -54,31 +55,31 @@
     </div>
     <div class="quick-grid index-primary-grid">
       <a href="spieltag-center.html" class="quick-card index-quick-card">
-        <span class="index-card-icon">🚌</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#match"/></svg></span>
         <h3>Spieltag</h3>
         <p>Matchday & Rückmeldungen</p>
       </a>
 
       <a href="kalender.html" class="quick-card index-quick-card">
-        <span class="index-card-icon">📅</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#calendar"/></svg></span>
         <h3>Kalender</h3>
         <p>Termine & Spieltage</p>
       </a>
 
       <a href="liga.html" class="quick-card index-quick-card">
-        <span class="index-card-icon">🏆</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#trophy"/></svg></span>
         <h3>Liga</h3>
         <p>Tabellen & Ergebnisse</p>
       </a>
 
       <a href="kader.html" class="quick-card index-quick-card">
-        <span class="index-card-icon">👥</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#team"/></svg></span>
         <h3>Kader</h3>
         <p>Mitglieder & Profile</p>
       </a>
 
       <a href="spielarchiv.html" class="quick-card index-quick-card" id="spielarchivCard" hidden>
-        <span class="index-card-icon">📊</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#chart"/></svg></span>
         <h3>Spielarchiv</h3>
         <p>Eigene Spiele & Average zuordnen</p>
       </a>
@@ -91,13 +92,13 @@
     </div>
     <div class="quick-grid index-secondary-grid">
       <a href="turniere.html" class="quick-card index-quick-card">
-        <span class="index-card-icon">🎯</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#target"/></svg></span>
         <h3>Anmeldung</h3>
         <p>Turniere & Warteschlange</p>
       </a>
 
       <a href="turnier-live-v3.html?v=40" class="quick-card index-quick-card">
-        <span class="index-card-icon">🏆</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#trophy"/></svg></span>
         <h3>Turnier-Center</h3>
         <p>Livebaum, TV & Verwaltung</p>
       </a>
@@ -110,19 +111,19 @@
     </div>
     <div class="quick-grid index-admin-grid">
       <a href="captain-center.html" class="quick-card index-quick-card" id="captainCard" hidden>
-        <span class="index-card-icon">📋</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#clipboard"/></svg></span>
         <h3>Captain-Center</h3>
         <p>Aufstellungen & Planung</p>
       </a>
 
       <a href="kasse.html" class="quick-card index-quick-card" id="kasseCard" hidden>
-        <span class="index-card-icon">💰</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#wallet"/></svg></span>
         <h3>Kasse</h3>
         <p>Beiträge, Einnahmen & Ausgaben</p>
       </a>
 
       <a href="kamera-steuerung.html" class="quick-card index-quick-card" id="cameraCard" hidden>
-        <span class="index-card-icon">🎥</span>
+        <span class="index-card-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#video"/></svg></span>
         <h3>Kamera</h3>
         <p>Board links & rechts steuern</p>
       </a>
@@ -130,7 +131,7 @@
   </section>
 
   <a href="benachrichtigungen.html" class="index-notification-row">
-    <span class="index-notification-icon">🔔</span>
+    <span class="index-notification-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#bell"/></svg></span>
     <span>
       <strong>Benachrichtigungen</strong>
       <small>Push-Mitteilungen verwalten</small>
@@ -139,12 +140,12 @@
   </a>
 </main>
 
-<nav class="bottom-nav">
-  <a href="index.html" class="active">🏠<br>Home</a>
-  <a href="spieltag-center.html">🚌<br>Spieltag</a>
-  <a href="kalender.html">📅<br>Kalender</a>
-  <a href="liga.html">🏆<br>Liga</a>
-  <a href="kader.html">👥<br>Kader</a>
+<nav class="bottom-nav app-tab-bar" aria-label="Hauptnavigation">
+  <a href="index.html" aria-current="page"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#home"/></svg><span>Home</span></a>
+  <a href="spieltag-center.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#match"/></svg><span>Spieltag</span></a>
+  <a href="kalender.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#calendar"/></svg><span>Kalender</span></a>
+  <a href="liga.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#trophy"/></svg><span>Liga</span></a>
+  <a href="kader.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#team"/></svg><span>Kader</span></a>
 </nav>
 
 <div id="votePopup" class="popup-overlay" style="display:none;">
@@ -161,7 +162,7 @@
 </button>
 
 <script type="module" src="account-ui.js"></script>
-<script type="module" src="index.js?v=59"></script>
+<script type="module" src="index.js?v=64"></script>
 <script src="pwa.js?v=4" defer></script>
 <script type="module" src="push-foreground.js?v=10.0.1"></script>
 </body>

@@ -112,7 +112,10 @@ async function loadTurnierTeaser() {
     const date = document.getElementById("indexTurnierDatum");
     const button = document.getElementById("indexTurnierButton");
     if (title && cfg.titel) title.textContent = cfg.titel;
-    if (date && cfg.datum) date.textContent = `📅 ${formatTurnierDatum(cfg.datum)}${cfg.anwurf ? ` · ${cfg.anwurf} Uhr` : ""}`;
+    if (date && cfg.datum) {
+      date.textContent = `${formatTurnierDatum(cfg.datum)}${cfg.anwurf ? ` · ${cfg.anwurf} Uhr` : ""}`;
+      date.hidden = false;
+    }
     if (button) {
       button.textContent = cfg.anmeldungAktiv === false ? "Anmeldung ansehen" : "Jetzt anmelden";
     }
