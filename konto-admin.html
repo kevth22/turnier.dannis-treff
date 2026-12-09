@@ -2,13 +2,15 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kontoverwaltung | Dart11en</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="konto.css">
   <link rel="stylesheet" href="konto-admin.css">
+  <meta name="theme-color" content="#10121a">
+  <link rel="stylesheet" href="app-shell.css">
 </head>
-<body>
+<body class="app-shell">
 <header class="app-header">
   <img src="dart11enlogo.png" class="logo" alt="Dart11en Logo">
   <h1>Kontoverwaltung</h1>
@@ -93,9 +95,9 @@
   </div>
 </main>
 
-<nav class="bottom-nav">
-  <a href="index.html">🏠<br>Home</a>
-  <a href="login.html">🔐<br>Login</a>
+<nav class="bottom-nav app-tab-bar" aria-label="Hauptnavigation">
+  <a href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#home"/></svg><span>Home</span></a>
+  <a href="login.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#team"/></svg><span>Login</span></a>
 </nav>
 
 <script type="module" src="konto-admin.js"></script>

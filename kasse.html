@@ -2,16 +2,17 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kasse | Dart11en</title>
-  <meta name="theme-color" content="#e00022">
+  <meta name="theme-color" content="#10121a">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="konto.css">
   <link rel="stylesheet" href="kasse.css">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app-shell.css">
 </head>
-<body>
+<body class="app-shell">
 <header class="app-header">
   <img src="dart11enlogo.png" class="logo" alt="Dart11en Logo">
   <h1>Kassen-Center</h1>
@@ -252,12 +253,12 @@
   </form>
 </div>
 
-<nav class="bottom-nav">
-  <a href="index.html">🏠<br>Home</a>
-  <a href="spieltag-center.html">🚌<br>Spieltag</a>
-  <a href="kalender.html">📅<br>Kalender</a>
-  <a href="liga.html">🏆<br>Liga</a>
-  <a href="kasse.html" class="active">💰<br>Kasse</a>
+<nav class="bottom-nav app-tab-bar" aria-label="Hauptnavigation">
+  <a href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#home"/></svg><span>Home</span></a>
+  <a href="spieltag-center.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#match"/></svg><span>Spieltag</span></a>
+  <a href="kalender.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#calendar"/></svg><span>Kalender</span></a>
+  <a href="liga.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#trophy"/></svg><span>Liga</span></a>
+  <a href="kasse.html" aria-current="page"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="app-icons.svg#wallet"/></svg><span>Kasse</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
